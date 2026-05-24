@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز العمليات والأمنية | Roblox RP</title>
+    <style>
+        /* إعدادات الألوان والثيم مستوحاة من الشعار (أزرق ملكي، كحلي، وأبيض) */
+        :root {
+            --bg-color: #080b11;
+            --card-bg: #0f1622;
+            --input-bg: #06090e;
+            --blue-royal: #1d4ed8;
+            --blue-glow: #3b82f6;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(59, 130, 246, 0.3);
+            --white-pure: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر والعنوان الرئيسي مع تأثير النيون والنبض */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 3px solid var(--blue-royal);
+            box-shadow: 0 4px 25px var(--border-glow);
+            margin-bottom: 35px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #131b26, #090d14);
+            position: relative;
+            animation: headerGlow 4s infinite alternate ease-in-out;
+        }
+
+        header h1 {
+            color: var(--white-pure);
+            text-shadow: 0 0 10px var(--blue-glow), 0 0 20px var(--blue-royal);
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--blue-glow);
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+            font-size: 1.1rem;
+        }
+
+        /* أزرار التنقل بين الصفحات */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--blue-royal);
+            padding: 14px 28px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            border-color: var(--blue-glow);
+            color: var(--white-pure);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--blue-royal), var(--blue-glow));
+            color: var(--white-pure);
+            box-shadow: 0 0 20px var(--blue-glow);
+            border-color: var(--white-pure);
+        }
+
+        /* محتوى الصفحات وتأثير الحركة عند الظهور */
+        .tab-content {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            max-width: 950px;
+            margin: 0 auto;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideUpFade 0.5s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        h2 {
+            color: var(--white-pure);
+            margin-bottom: 25px;
+            border-right: 5px solid var(--blue-glow);
+            padding-right: 12px;
+            text-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+        }
+
+        /* تنسيق اللوائح والتعليمات مع حركات تفاعلية */
+        .list-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-right: 4px solid var(--blue-royal);
+            transition: all 0.3s ease;
+        }
+
+        .list-item:hover {
+            background: rgba(59, 130, 246, 0.05);
+            transform: scale(1.01) translateX(-5px);
+            border-right-color: var(--blue-glow);
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .list-item strong {
+            color: var(--blue-glow);
+            font-size: 1.05rem;
+        }
+
+        /* الجداول (أكواد الاتصال) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        th {
+            background-color: rgba(29, 78, 216, 0.2);
+            color: var(--blue-glow);
+            font-weight: 700;
+        }
+
+        tr {
+            transition: background 0.2s ease;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--white-pure);
+        }
+
+        td strong {
+            color: var(--blue-glow);
+            text-shadow: 0 0 5px rgba(59, 130, 246, 0.2);
+        }
+
+        /* تنسيق الاستمارات */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--input-bg);
+            border: 1px solid #1e293b;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--blue-glow);
+            box-shadow: 0 0 12px var(--border-glow);
+            background-color: rgba(15, 22, 34, 0.8);
+        }
+
+        /* زر الإرسال المتفاعل */
+        .submit-btn {
+            background: linear-gradient(135deg, var(--blue-royal), var(--blue-glow));
+            color: var(--white-pure);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(29, 78, 216, 0.4);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 6px 25px var(--blue-glow);
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* تعريفات حركات الـ CSS Animation */
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes headerGlow {
+            from {
+                border-bottom-color: var(--blue-royal);
+                box-shadow: 0 4px 20px rgba(29, 78, 216, 0.2);
+            }
+            to {
+                border-bottom-color: var(--blue-glow);
+                box-shadow: 0 4px 30px rgba(59, 130, 246, 0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>مركز العمليات الأمنية</h1>
+        <p>نظام الـ CAD واللوائح التنظيمية الموحدة | ROBLOX ROLEPLAY</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'rules')">اللائحة والقوانين</button>
+        <button class="tab-btn" onclick="openTab(event, 'documents')">المستندات والأكواد</button>
+        <button class="tab-btn" onclick="openTab(event, 'instructions')">تعليمات العمليات</button>
+        <button class="tab-btn" onclick="openTab(event, 'apply')">تقديم جديد</button>
+        <button class="tab-btn" onclick="openTab(event, 'promote')">طلب ترقية</button>
+    </div>
+
+    <div id="rules" class="tab-content active">
+        <h2>لائحة وقوانين مركز العمليات</h2>
+        <div class="list-item">
+            <strong>المادة (1):</strong> مركز العمليات هو السلطة القيادية العليا لتوجيه الوحدات الميدانية في الماب، وأوامر الموزع واجبه التنفيذ فوراً.
+        </div>
+        <div class="list-item">
+            <strong>المادة (2):</strong> يمنع منعاً باتاً لجميع الموظفين التواجد في الرومات الصوتية العامة أثناء النوبة، والالتزام بروم اللاسلكي الرسمي.
+        </div>
+        <div class="list-item">
+            <strong>قانون منع التداخل (Radio Bleeding):</strong> يُحظر الحديث في اللاسلكي في وقت واحد، يجب انتظار الطرف الآخر حتى ينتهي تماماً.
+        </div>
+        <div class="list-item">
+            <strong>قانون منع الميتا جيمينج (Meta-Gaming):</strong> يمنع استخدام الشات العام أو معلومات الديسكورد لمعرفة مواقع المشبوهين، الاعتماد فقط يكون على بلاغات النظام.
+        </div>
+    </div>
+
+    <div id="documents" class="tab-content">
+        <h2>مستند الأكواد وإشارات الاتصال الرسمية</h2>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">يجب على جميع العساكر والموزعين حفظ هذه الأكواد والتعامل بها:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>الكود / الحالة</th>
+                    <th>المعنى والشرح الميداني</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Code 1</strong></td>
+                    <td>الاستجابة العادية (قيادة طبيعية بدون فلاشات أو سارينة).</td>
+                </tr>
+                <tr>
+                    <td><strong>Code 2</strong></td>
+                    <td>استجابة سريعة (تشغيل الفلاشات والأنوار التحذيرية فقط).</td>
+                </tr>
+                <tr>
+                    <td><strong>Code 3</strong></td>
+                    <td>حالة طارئة قصوى (تشغيل الفلاشات والسارينات ويسمح بقطع الإشارات).</td>
+                </tr>
+                <tr>
+                    <td><strong>10-4</strong></td>
+                    <td>علم / مفهوم وموافق.</td>
+                </tr>
+                <tr>
+                    <td><strong>10-8</strong></td>
+                    <td>داخل الخدمة حالياً ومتوفر لاستلام البلاغات الجارية.</td>
+                </tr>
+                <tr>
+                    <td><strong>10-20</strong></td>
+                    <td>تحديد الموقع الحالي (إرسال الإحداثيات أو اسم المنطقة في الماب).</td>
+                </tr>
+                <tr>
+                    <td><strong>10-99</strong></td>
+                    <td>حالة طارئة جداً: عسكري مصاب أو تحت إطلاق نار كثيف!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="instructions" class="tab-content">
+        <h2>تعليمات وإجراءات الموزعين</h2>
+        <div class="list-item">
+            <strong>الخطوة الأولى:</strong> استقبال البلاغ الوارد من المواطن وتحديد نوع الجريمة والموقع بدقة على خريطة روبلوكس.
+        </div>
+        <div class="list-item">
+            <strong>الخطوة الثانية:</strong> نداء أقرب وحدة متوفرة عبر اللاسلكي وتكليفها بالمهمة (مثال: عمليات إلى دورية 1، استجب لبلاغ سرقة البنك Code 3).
+        </div>
+        <div class="list-item">
+            <strong>الخطوة الثالثة:</strong> تغيير حالة البلاغ في السستم إلى (جاري المباشرة) مع تدوين أرقام الدوريات المتوجهة للموقع.
+        </div>
+        <div class="list-item">
+            <strong>الخطوة الرابعة:</strong> بعد انتهاء الحدث وتأمين الموقع، يتم تحويل البلاغ إلى (مغلق) وإعادة الوحدات لحالة الأونلاين (10-8).
+        </div>
+    </div>
+
+    <div id="apply" class="tab-content">
+        <h2>تقديم على مركز العمليات (استمارة تجنيد)</h2>
+        <form onsubmit="event.preventDefault(); alert('تم إرسال طلب التقديم بنجاح إلى إدارة العمليات!');">
+            <div class="form-group">
+                <label>اسم المستخدم في روبلوكس (Username):</label>
+                <input type="text" placeholder="اكتب اسم حسابك بدقة" required>
+            </div>
+            <div class="form-group">
+                <label>العمر الحقيقي:</label>
+                <input type="number" placeholder="مثال: 16" required>
+            </div>
+            <div class="form-group">
+                <label>هل لديك خبرة سابقة في إدارة الـ CAD أو التوزيع؟</label>
+                <select>
+                    <option>نعم، لدي خبرة سابقة</option>
+                    <option>لا، لكنني سريع التعلم</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>سيناريو: وردك بلاغين (سطو مسلح) و (تجمع غير قانوني) في نفس الوقت والوحدات الميدانية قليلة، كيف تتصرف؟</label>
+                <textarea rows="4" placeholder="اشرح تصرفك الواقعي هنا..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">إرسال استمارة التقديم</button>
+        </form>
+    </div>
+
+    <div id="promote" class="tab-content">
+        <h2>طلب ترقية الأفراد والضباط</h2>
+        <form onsubmit="event.preventDefault(); alert('تم رفع طلب الترقية للمراجعة العسكرية!');">
+            <div class="form-group">
+                <label>الاسم العسكري والرتبة الحالية:</label>
+                <input type="text" placeholder="مثال: رقيب أول / خالد" required>
+            </div>
+            <div class="form-group">
+                <label>الرتبة المطلوبة:</label>
+                <input type="text" placeholder="مثال: رئيس رقباء" required>
+            </div>
+            <div class="form-group">
+                <label>عدد النوبات (Shifts) التي أدرتها هذا الأسبوع:</label>
+                <input type="number" placeholder="مثال: 5 نوبات" required>
+            </div>
+            <div class="form-group">
+                <label>ما هي الإنجازات أو الإضافات التي قدمتها للمركز وتجعلك تستحق الترقية؟</label>
+                <textarea rows="4" placeholder="اذكر مبررات طلب الترقية هنا..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">رفع طلب الترقية للقيادة العليا</button>
+        </form>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // إخفاء كل الصفحات وإعادة تصفير حركتها
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // إزالة الكلاس النشط من الأزرار
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            // إظهار الصفحة المطلوبة وتنشيط الزر
+            var currentTab = document.getElementById(tabName);
+            currentTab.classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
